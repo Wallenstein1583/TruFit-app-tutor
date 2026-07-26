@@ -1,0 +1,24 @@
+MainLayout:
+
+<MainLayout>:
+    canvas.before:
+        Rectangle:
+            source: "Images_fruits_play/Background_play_1.jpg"
+            size: self.size
+            pos: self.pos   
+    #    Color:
+     #       rgb: 0.961, 0.42, 0.42
+      #  Line:
+       #     width: 3
+        #    rectangle: (-10, root.max_height, self.width + 50, root.max_height)
+     
+<CurrentScore>: #this one had a lot of problems, but now works. Check that inheriting layout is correct one
+    main_layout: None
+    Label:
+        id: score_label
+        text: str(root.main_layout.current_score)
+        font_size: '20sp'
+        color: 1, 1, 1, 1
+        size_hint: None, None
+        size: self.size
+        pos_hint: {"top": 1, "center_x": 0.5}

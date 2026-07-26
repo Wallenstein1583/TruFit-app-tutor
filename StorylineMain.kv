@@ -1,0 +1,95 @@
+StoryTab:
+
+<Storytab>:
+    AnchorLayout:
+        Widget:
+            size_hint: 0.8, 0.6
+            canvas.before:
+                Color:
+                    rgb: 0.988, 0.753, 0.333
+                Rectangle:
+                    size: self.size
+                    pos: self.pos
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint: 0.8, 0.6
+            padding: "10dp"
+            spacing: "10dp"
+            BoxLayout:
+                orientation: "vertical"
+                size_hint: 0.3, 1
+                Button:
+                    text: "Aya"
+                    size_hint: 1, 0.5
+                Button:
+                    text: "boo"
+                    size_hint: 1, 0.5
+            BoxLayout:
+                orientation: "vertical"
+                AnchorLayout:
+                    anchor_x: 'center'
+                    anchor_y: 'top'        
+                    ProgressBar:
+                        max: 100
+                        value: 20
+                Button:
+                    text: "task 1"
+                Button:
+                    text: "task 2"
+            
+<FrameText>:
+    #canvas.before:
+     #   Color: 0, 0, 0, 0.35
+    #Rectangle:
+     #   size: self.size
+      #  pos: self.pos
+    Widget:
+        size_hint: 0.7, 0.3
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1 
+            Rectangle:
+                pos: self.pos
+                size: self.size
+    Label:
+        id: text_label
+        text: root.text
+        color: 0, 0, 0, 1  # Black text
+        #halign: 'center'
+        #valign: 'middle'
+        #text_size: self.size
+
+<Texts>:
+          
+
+<Another>:
+    AnchorLayout:
+        anchor_x: 'center'
+        anchor_y: 'center'
+        Widget:
+            size_hint: 0.8, 0.6
+            canvas.before:
+                Color:
+                    rgb: 0.988, 0.753, 0.333
+                Rectangle:
+                    size: self.size
+                    pos: self.pos
+            AnchorLayout:
+                anchor_x: "right"
+                anchor_y: "top"
+                Button:
+                    size_hint: None, None
+                    size: 80, 80
+                    background_normal: 'Images\close_button.png'
+    #AnchorLayout:
+     #   anchor_x: 'right'
+      #  anchor_y: 'top'
+       # size: 80, 80
+        #size_hint: None, None
+        #pos: 0, 100
+        #Button:
+         #   background_normal: 'Images\close_button.png'
+          #  size: self.size
+           # pos: self.pos
+            

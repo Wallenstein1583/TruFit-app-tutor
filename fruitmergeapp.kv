@@ -1,0 +1,327 @@
+ScreenManager:
+    WelcomeScreen:
+        name: 'welcome'
+    MainScreen:
+        name: 'main'
+    ShopScreen:
+        name: 'shop'
+    ArcadeScreen:
+        name: 'arcadescreen'
+    LevelScreen:
+        name: 'levelscreen'
+
+
+<WelcomeScreen>:
+    AnchorLayout:
+        canvas.before:
+            Rectangle:
+                source: "Images/Welcome_background.webp"
+                size: self.size
+                pos: self.pos
+        AnchorLayout:
+            anchor_x: "center"
+            anchor_y: "center"
+            size_hint: 0.5, 0.4
+            Button:
+                text: "Welcome! \nClick here to start the game"
+                background_normal: ''
+                background_color: [1, 0.596, 0.51, 1]
+                on_press: root.manager.current = 'main'
+
+
+<CurrentScore>: #this one had a lot of problems, but now works. Check that inheriting layout is correct one
+    Label:
+        id: score_label
+        text: "Score: {}".format(root.score)
+        font_size: '20sp' if not app.large_text else '35sp'
+        color: 1, 1, 1, 1
+        size_hint: None, None
+        size: self.size
+        pos_hint: {"top": 1, "center_x": 0.5}
+
+<YouPassed>:
+    Image:
+        size: root.size
+        size_hint: None, None
+        source: "Images/Complete_level.png"
+        allow_stretch: True
+        keep_ratio: False
+    AnchorLayout:
+        anchor_x: "center"
+        anchor_y: "center"
+        size: 200, 200
+        size_hint: None, None
+        Label:
+            center: root.center
+            size: self.size
+            size_hint: None, None
+            font_size: self.width/3
+            text: "Congrats, you passed level  {}".format(root.passed_level - 1)
+
+<YouFailed>:
+    Image:
+        size: root.size
+        size_hint: None, None
+        source: "Images_fruits_play/game_over_image.jpg"
+        allow_stretch: True
+        keep_ratio: False
+    
+
+<MainScreen>:
+    AnchorLayout:
+        canvas.before:
+            Rectangle:
+                source: "Images/magical-forest.jpg"
+                size: self.size
+                pos: self.pos
+        AnchorLayout:
+            anchor_x: "right"
+            anchor_y: "bottom"
+            StackLayout:
+                spacing: "20dp", "20dp",
+                padding: ("20dp", "20dp", "20dp", "20dp")
+                orientation: "lr-bt"
+                size_hint: 0.3, 0.4
+                Button:
+                    size_hint: 1, 0.5
+                    text: "Level"
+                    font_size: '16sp' if not app.large_text else '25sp'
+                    on_press: root.manager.current = 'levelscreen'
+                Button:
+                    size_hint: 1, 0.5
+                    text: "Arcade"
+                    font_size: '16sp' if not app.large_text else '25sp'
+                    on_press: root.manager.current = "arcadescreen"
+
+        AnchorLayout:
+            anchor_x: "right"
+            anchor_y: "top"
+            StackLayout:
+                orientation: "rl-tb"
+                size_hint: 0.5, 0.15
+                padding: dp(20)
+                BoxLayout:
+                    BoxLayout:
+                        size_hint: 0.5, 1
+                        Label:
+                            text: "Essense: {}".format(str(root.current_essence))
+                            font_size: '16sp' if not app.large_text else '25sp'
+                    BoxLayout:
+                        size_hint: 0.5, 1
+                        Label:
+                            text: "Sparkle: {}".format(str(root.current_sparkle))
+                            font_size: '16sp' if not app.large_text else '25sp'
+                Button:
+                    size_hint: 0.7, 2.5
+                    text: "Shop"
+                    font_size: '16sp' if not app.large_text else '25sp'
+                    on_press: root.manager.current = 'shop'
+
+        AnchorLayout:
+            anchor_x: "left"
+            anchor_y: "top"
+            padding: ("20dp", "20dp", "20dp", "20dp")
+            BoxLayout:
+                orientation: "vertical"
+                size_hint: 0.25, 0.15
+                Button:
+                    size_hint: 1, 0.35
+                    text: "Settings"
+                    font_size: '16sp' if not app.large_text else '25sp'
+                    on_press: root.manager.current = 'settings'
+                Button:
+                    size_hint: 0.8, 0.6
+                    text: "Story manager"
+                    font_size: '16sp' if not app.large_text else '25sp'
+                    on_press: root.manager.current = 'storyscreen'
+
+
+<ArcadeScreen>:
+    AnchorLayout:
+        id: bg_layout
+        canvas.before:
+            Rectangle:
+                source: app.equipped_background
+                size: self.size
+                pos: self.pos
+        AnchorLayout:
+            anchor_x: "right"
+            anchor_y: "top"
+            padding: ("20dp", "20dp", "20dp", "20dp")
+            Button:
+                size_hint: 0.1, 0.1
+                text: "Back"
+                font_size: '16sp' if not app.large_text else '25sp'
+                on_press: root.manager.current = 'main'
+
+
+<LevelScreen>:
+    AnchorLayout:
+        canvas.before:
+            Rectangle:
+                source: app.equipped_background
+                size: self.size
+                pos: self.pos
+        AnchorLayout:
+            anchor_x: "right"
+            anchor_y: "top"
+            padding: ("20dp", "20dp", "20dp", "20dp")
+            Button:
+                size_hint: 0.1, 0.1
+                text: "Back"
+                font_size: '16sp' if not app.large_text else '25sp'
+                on_press: root.manager.current = 'main'
+        AnchorLayout:
+            anchor_x: "left"
+            anchor_y: "top"
+            BoxLayout:
+                orintation: "horizontal"
+                size_hint: 0.35, 0.1
+                Label:
+                    text: "Score to pass: {}".format(root.current_score_to_pass)
+                    font_size: '16sp' if not app.large_text else '25sp'
+           
+
+<StorylineManagerScreen>:
+    AnchorLayout:
+        anchor_x: "left"
+        anchor_y: "top"
+        padding: ("20dp", "20dp", "20dp", "20dp")
+        Button:
+            size_hint: 0.1, 0.1
+            text: "Back"
+            font_size: '16sp' if not app.large_text else '25sp'
+            on_press: root.manager.current = 'main'
+
+<SettingsScreen>:
+    AnchorLayout:
+        anchor_x: "left"
+        anchor_y: "top"
+        padding: ("20dp")#, "20dp", "20dp", "20dp")
+        Button:
+            size_hint: 0.1, 0.1
+            text: "Back"
+            font_size: '16sp' if not app.large_text else '25sp'
+            on_press: root.manager.current = 'main'
+    BoxLayout:
+        orientation: "vertical"
+        size_hint: 1, 1
+        pos_hint: {'center_x': 0.5}
+        padding: (120, 40)
+        spacing: 30
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: 1, 0.5
+            spacing: 50
+            padding: (50, 30)
+            Label:
+                size_hint: 1, 1
+                font_size: '16sp' if not app.large_text else '25sp'
+                text: "The vertical gravity: {}".format(int(slider_vertical.value))
+            Slider:
+                id: slider_vertical
+                min: 0
+                max: 1000
+                value: 900
+                on_value: app.gravity_v = self.value
+                orientation: "horizontal" 
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: 1, 0.5
+            spacing: 50
+            padding: (50, 30)
+            Label:
+                size_hint: 1, 1
+                font_size: '16sp' if not app.large_text else '25sp'
+                text: "The horizontal gravity: {}".format(int(slider_horizontal.value))
+            Slider:
+                id: slider_horizontal
+                min: -50
+                max: 50
+                value: 0
+                on_value: app.gravity_h = self.value
+                orientation: "horizontal"
+
+        ToggleButton:
+            text: "Large text: OFF"
+            font_size: '16sp' if not app.large_text else '25sp'
+            on_state: 
+                app.large_text = True if self.state == "down" else False
+                self.text = "Large Text: ON" if self.state == "down" else "Large Text: OFF"
+            size_hint: 1, 1
+
+        #ToggleButton:
+         #   text: "Contrast: OFF" if not app.high_contrast else "Contrast: ON"
+          #  font_size: '16sp' if not app.large_text else '25sp'
+           # on_state:
+            #    app.high_contrast = True if self.state == "down" else False
+             #   self.text = "Contrast: ON" if self.state == "down" else "Contrast: OFF"
+        
+
+<ShopScreen>:
+    ScrollView:
+        GridLayout:
+            size_hint: 1, None
+            height: self.minimum_height
+            cols: 2
+            spacing: 10
+            padding: 10
+            BoxLayout:
+                Button:
+                    text: "Buy Cave Background (10 Sparkles)"
+                    font_size: '16sp' if not app.large_text else '25sp'
+                    on_press: app.buy_background("Images_fruits_play/Background_cave.jpg", 10)
+                    background_normal: "Images_fruits_play/Background_cave.jpg"
+                    disabled: app.cave_disabled
+            
+            Button:
+                disabled: False
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+            Button:
+                disabled: True
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+            Button:
+                #disabled: True
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+            Button:
+                disabled: True
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+            Button:
+                #disabled: True
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+            Button:
+                disabled: True
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+            Button:
+                disabled: True
+                size_hint: 1, None
+                width: 300
+                height: 300
+            
+    AnchorLayout:
+        anchor_x: "left"
+        anchor_y: "top"
+        padding: ("20dp", "20dp", "20dp", "20dp")
+        Button:
+            size_hint: 0.1, 0.1
+            text: "Back"
+            font_size: '16sp' if not app.large_text else '25sp'
+            on_press: root.manager.current = 'main'
