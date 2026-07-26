@@ -11,6 +11,7 @@ from kivy.animation import Animation
 import math
 from functools import partial
 
+
 class FruitQueue:
     def __init__(self):
         self.items = []
